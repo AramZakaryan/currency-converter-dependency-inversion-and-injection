@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "start": "node src/convert-currency-view.ts",
+    "start": "node src/main.ts",
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {

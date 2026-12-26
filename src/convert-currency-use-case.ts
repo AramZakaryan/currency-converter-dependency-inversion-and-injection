@@ -1,8 +1,12 @@
-import { frankfurterApiClient } from "./frankfurter-api-client.ts";
-
 export const convertCurrencyUseCase = {
+  _ratePortSlot: null as null | RatePort,
+
   async execute(amount: number, from: string, to: string): Promise<number> {
-    const rate = await frankfurterApiClient.getRate(from, to);
+    const rate = await this._ratePortSlot!.getRate(from, to);
     return amount * rate;
   },
 };
+
+export interface RatePort {
+  getRate: (from: string, to: string) => Promise<number>;
+}
