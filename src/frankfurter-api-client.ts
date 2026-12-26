@@ -1,8 +1,18 @@
+interface FrankfurterRateResponse {
+  date: string;
+  base: string;
+  quote: string;
+  rate: number;
+}
+
 export const frankfurterApiClient = {
   baseUrl: "https://api.frankfurter.dev/v2",
 
-  async getRateFromFrankfurter(from: string, to: string): Promise<number> {
+  async getFrankfurterRate(
+    from: string,
+    to: string,
+  ): Promise<FrankfurterRateResponse> {
     const response = await fetch(`${this.baseUrl}/rate/${from}/${to}`);
-    return await response.json();
+    return response.json();
   },
 };

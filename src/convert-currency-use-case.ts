@@ -1,5 +1,5 @@
 export const convertCurrencyUseCase = {
-  _ratePortSlot: null as null | RatePort,
+  _ratePortSlot: null as null | ExchangeProvider,
 
   async execute(amount: number, from: string, to: string): Promise<number> {
     const rate = await this._ratePortSlot!.getRate(from, to);
@@ -7,6 +7,6 @@ export const convertCurrencyUseCase = {
   },
 };
 
-export interface RatePort {
+export interface ExchangeProvider {
   getRate: (from: string, to: string) => Promise<number>;
 }
