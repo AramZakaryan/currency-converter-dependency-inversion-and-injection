@@ -1,13 +1,13 @@
-interface ExchangeRateResponse {
+interface AyrtechRateResponse {
   result: "success";
   base_code: string;
   rates: Record<string, number>;
 }
 
-export const exchangeRateApiClient = {
+export const ayrtechApiClient = {
   baseUrl: "https://open.er-api.com/v6",
 
-  async getRates(from: string): Promise<ExchangeRateResponse> {
+  async getRates(from: string): Promise<AyrtechRateResponse> {
     const response = await fetch(`${this.baseUrl}/latest/${encodeURIComponent(from)}`);
     if (!response.ok) {
       throw new Error(`ExchangeRate-API returned HTTP ${response.status}`);
